@@ -1,0 +1,26 @@
+# Flinke Labs Technologies
+
+> Official portal and technical brief publication hub for **Flinke Thermofluid Studio** — offline-first thermofluid and process engineering CAE software (zero telemetry, zero ads) by Flinke Labs Technologies.
+
+## Product Summary
+- **Product Name:** Flinke Thermofluid Studio v1.0.0 (Modules 01–03 Foundation Suite)
+- **Publisher:** Flinke Labs Technologies (independent software publisher; distinct from third-party products sharing similar generic words)
+- **Application ID:** `com.flinkelabs.thermofluid`
+- **Google Play Store (Android):** https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid
+- **Official Portal:** https://flinkelabstechnologies.github.io/
+- **Core Capabilities:**
+  - Module 01 (Water & Steam): IAPWS-IF97 Regions 1–5, R12-08/R15-11 transport, R11-24 pKw, T–s / h–s / log p–h diagrams, steam tables, steady-flow equipment calculators including ASME PTC 6A wet-region-only Baumann steam turbine expansion.
+  - Module 02 (Psychrometrics): ASHRAE RP-1485 virial moist-air solver, ISO 2533 altitude pressure, VDI 4670 Mollier h–x chart, AHU coil/mixing processes, Lewis psychrometer lab, ISO 7730 / ASHRAE 55 thermal comfort.
+  - Module 03 (Thermodynamic Cycles & Flowsheet CAD): Rankine, Brayton, Otto, Diesel, Dual, Atkinson, Miller, Stirling, Carnot, VCRS evaluations, Gouy–Stodola exergy auditing, BS ISO 14084-2 / DIN 2481 PFDs, Mode F ideal flowsheet CAD.
+
+## Published Engineering Technical Briefs
+- [Technical Brief 01 — Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output](https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/): Three-model IAPWS-IF97 benchmark (constant dry efficiency vs naive global Baumann vs partitioned wet-region ASME PTC 6A Baumann), condenser vacuum sweep (0.040–0.500 bar), Baumann factor α ∈ [0.8, 1.2] uncertainty analysis, LP reheat mitigation, and verified primary references.
+
+## Public Verification Benchmarks (GitHub)
+- [flinkelabstechnologies/thermofluid-benchmarks](https://github.com/flinkelabstechnologies/thermofluid-benchmarks): Reproducible engineering verification benchmarks and technical briefs (documentation and oracle cross-checks only; proprietary application source code is not open-sourced).
+
+## Legal Policies & Support
+- [Privacy Policy](https://flinkelabstechnologies.github.io/privacy-policy.html)
+- [End-User Licence Agreement (EULA v1.1)](https://flinkelabstechnologies.github.io/eula.html)
+- Support Email: contact.flinkelabs@gmail.com
+- LinkedIn Company Page: https://www.linkedin.com/company/flinkelabs
