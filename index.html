@@ -10,7 +10,56 @@
   <meta property="og:description" content="Offline-first thermofluid engineering workstation implementing IAPWS-IF97, ASHRAE RP-1485, and Second-Law cycle analysis for Windows and Android." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://flinkelabstechnologies.github.io/" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://flinkelabstechnologies.github.io/" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://flinkelabstechnologies.github.io/#organization",
+        "name": "Flinke Labs Technologies",
+        "url": "https://flinkelabstechnologies.github.io/",
+        "logo": "https://flinkelabstechnologies.github.io/favicon.svg",
+        "email": "contact.flinkelabs@gmail.com",
+        "sameAs": [
+          "https://github.com/flinkelabstechnologies",
+          "https://www.linkedin.com/company/flinkelabs",
+          "https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://flinkelabstechnologies.github.io/#website",
+        "name": "Flinke Labs Technologies",
+        "url": "https://flinkelabstechnologies.github.io/",
+        "inLanguage": "en-GB",
+        "publisher": { "@id": "https://flinkelabstechnologies.github.io/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://flinkelabstechnologies.github.io/#software",
+        "name": "Flinke Thermofluid Studio",
+        "alternateName": "Flinke Thermofluid Studio v1.0.0",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Android, Windows",
+        "softwareVersion": "1.0.0",
+        "description": "Offline-first thermofluid engineering workstation implementing IAPWS-IF97 water and steam properties, ASHRAE RP-1485 psychrometrics, thermodynamic cycles, and steady-flow ideal flowsheet CAD with zero telemetry.",
+        "url": "https://flinkelabstechnologies.github.io/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": { "@id": "https://flinkelabstechnologies.github.io/#organization" }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -156,6 +205,8 @@
       </p>
       <nav class="nav-links" aria-label="Documentation and legal policies">
         <a class="nav-btn primary" href="#product-v1">v1.0.0 Foundation Suite</a>
+        <a class="nav-btn" href="./articles/">Technical Briefs</a>
+        <a class="nav-btn" href="https://github.com/flinkelabstechnologies/thermofluid-benchmarks" target="_blank" rel="noopener noreferrer">GitHub Benchmarks</a>
         <a class="nav-btn" href="https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid" target="_blank" rel="noopener noreferrer">Google Play Store</a>
         <a class="nav-btn" href="./privacy-policy.html">Privacy Policy</a>
         <a class="nav-btn" href="./eula.html">EULA &amp; Liability Notice</a>
@@ -187,10 +238,29 @@
       </div>
     </section>
 
+    <section id="technical-briefs" class="card">
+      <h2>02 // Engineering Technical Briefs &amp; Benchmarks</h2>
+      <p>
+        Open-access analytical notes, live verification benchmarks, and peer-checked equations documenting the first-principles physics inside <strong>Flinke Thermofluid Studio</strong>.
+      </p>
+      <div class="grid">
+        <article class="tile">
+          <h3><a href="./articles/wet-steam-turbine-baumann-benchmark/" style="color: var(--text); text-decoration: none;">Brief 01 · Wet-Steam Turbine Baumann Benchmark</a></h3>
+          <p>Why constant dry-steam efficiency overestimates generator output (+3.00%) and naive global Baumann hides LP blade erosion risk across 0.040–0.500 bar (IAPWS-IF97 &amp; ASME PTC 6A).</p>
+          <p style="margin-top: 0.55rem;"><a href="./articles/wet-steam-turbine-baumann-benchmark/" style="color: var(--accent); font-weight: 600; text-decoration: none;">Read full technical brief &rarr;</a></p>
+        </article>
+        <article class="tile">
+          <h3><a href="./articles/" style="color: var(--text); text-decoration: none;">All Technical Briefs &amp; Verification Index</a></h3>
+          <p>Browse published engineering briefs on the portal or inspect reproducible Markdown &amp; LaTeX verification tables on our public GitHub benchmarks repository.</p>
+          <p style="margin-top: 0.55rem;"><a href="./articles/" style="color: var(--accent); font-weight: 600; text-decoration: none;">Open briefs index &rarr;</a></p>
+        </article>
+      </div>
+    </section>
+
     <section class="card">
-      <h2>02 // Privacy &amp; Architectural Design</h2>
+      <h2>03 // Privacy &amp; Architectural Design</h2>
       <ul>
-        <li><strong>100% Offline Execution:</strong> Every thermodynamic equation, Rust/WebAssembly enclave verification, diagram renderer, and file export executes locally on the user&rsquo;s device.</li>
+        <li><strong>100% Offline Execution:</strong> Every thermodynamic equation, compiled offline computational kernel verification, diagram renderer, and file export executes locally on the user&rsquo;s device.</li>
         <li><strong>Zero Telemetry &amp; Zero Ads:</strong> No analytics beacons, advertising identifiers, account walls, or cloud transmission of user inputs.</li>
         <li><strong>Multi-System Unit Conventions:</strong> Consistent synchronisation across SI (ISO 80000), US Imperial, and British Engineering unit conventions.</li>
         <li><strong>Engineering Roadmap:</strong> Extended industrial component and plant suites remain planned for future releases under separate verification gates.</li>
@@ -198,7 +268,7 @@
     </section>
 
     <section id="publisher-support" class="card">
-      <h2>03 // Publisher &amp; Support</h2>
+      <h2>04 // Publisher &amp; Support</h2>
       <p>
         <strong>Flinke Labs Technologies</strong> is an independent engineering software publisher developing offline-first computational workstations.
       </p>
