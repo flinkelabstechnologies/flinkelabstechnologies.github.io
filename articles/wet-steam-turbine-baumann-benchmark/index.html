@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output — Flinke Thermofluid Studio</title>
+  <meta name="description" content="Three-model IAPWS-IF97 benchmark comparing constant dry efficiency, naive global Baumann wetness penalties, and partitioned wet-region expansion (ASME PTC 6A) inside Flinke Thermofluid Studio." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output" />
+  <meta property="og:description" content="Verified IAPWS-IF97 &amp; ASME PTC 6A wet-steam turbine benchmark: constant dry efficiency (+3.00% bias) vs naive global Baumann (false safe exhaust) vs partitioned wet-region expansion." />
+  <meta property="og:url" content="https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/" />
+  <meta property="og:image" content="https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/img/fig01-mollier-overview.png" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/editorial.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output",
+    "description": "A three-model IAPWS-IF97 benchmark comparing textbook constant isentropic efficiency, naive global Baumann wetness penalties, and partitioned wet-region expansion (ASME PTC 6A).",
+    "url": "https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/",
+    "image": "https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/img/fig01-mollier-overview.png",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "inLanguage": "en-GB",
+    "about": [
+      "IAPWS-IF97",
+      "Steam Turbine",
+      "Baumann Rule",
+      "ASME PTC 6A",
+      "Wet Steam Expansion"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "Flinke Labs Technologies",
+      "url": "https://flinkelabstechnologies.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Flinke Labs Technologies",
+      "url": "https://flinkelabstechnologies.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://flinkelabstechnologies.github.io/favicon.svg"
+      }
+    },
+    "mentions": {
+      "@type": "SoftwareApplication",
+      "name": "Flinke Thermofluid Studio",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Android, Windows",
+      "softwareVersion": "1.0.0",
+      "url": "https://flinkelabstechnologies.github.io/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Flinke Labs Technologies</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Technical Briefs</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Brief 01 · Wet-Steam Baumann Benchmark</span>
+      </nav>
+      <div class="badge-row">
+        <span class="badge">TECHNICAL BRIEF 01</span>
+        <span class="badge">IAPWS-IF97</span>
+        <span class="badge">ASME PTC 6A</span>
+        <span class="badge">STEAM TURBINE</span>
+      </div>
+      <h1>Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output</h1>
+      <p class="lead">
+        A three-model <code>IAPWS-IF97</code> benchmark comparing textbook constant isentropic efficiency, naive global Baumann wetness penalties, and partitioned wet-region expansion executed inside <strong>Flinke Thermofluid Studio v1.0.0</strong>.
+      </p>
+      <p class="meta-line">Published 30 December 2026 &middot; Flinke Labs Technologies &middot; Language: Scientific British English (en-GB)</p>
+      <nav class="nav-links" aria-label="Quick actions">
+        <a class="nav-btn primary" href="https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid" target="_blank" rel="noopener noreferrer">Run Offline on Android</a>
+        <a class="nav-btn" href="https://github.com/flinkelabstechnologies/thermofluid-benchmarks/tree/main/briefs/01-wet-steam-turbine-baumann" target="_blank" rel="noopener noreferrer">View GitHub Benchmark</a>
+        <a class="nav-btn" href="../">All Technical Briefs</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="article-card">
+        <figure class="figure-block">
+          <img src="./img/fig01-mollier-overview.png" alt="Live Mollier h–s expansion diagram from Flinke Thermofluid Studio v1.0.0 comparing Model C wet-region Baumann (11.083 MWe) against Model A constant dry (11.416 MWe) and Model B global Baumann (10.761 MWe)" width="960" height="1200" fetchpriority="high" />
+          <figcaption>Figure 1: Live <code>MOD-01</code> Mollier <em>h&ndash;s</em> trajectory captured from Flinke Thermofluid Studio v1.0.0 (100.0 bar, 500.0 &deg;C &rarr; 0.050 bar), compared against external Model A and Model B baselines.</figcaption>
+        </figure>
+
+        <h2>1. The Practical Trap in Routine Steam-Turbine Calculations</h2>
+        <p>
+          During preliminary plant sizing, performance audits, and feasibility reviews, engineers frequently evaluate a condensing steam turbine using a single constant dry isentropic efficiency &mdash; for example, <strong>&eta; = 0.850</strong>. That shortcut works cleanly inside superheated high-pressure (HP) and intermediate-pressure (IP) stages. Once expanding steam crosses the saturated vapour locus (<strong>x = 1.0</strong>) inside the low-pressure (LP) section, however, liquid-phase losses invalidate the constant-efficiency assumption.
+        </p>
+        <p>
+          Equally common &mdash; and subtly more dangerous &mdash; is a second shortcut: applying the empirical Baumann wetness correction <strong>globally</strong> across the entire turbine enthalpy drop, including superheated stages that contain zero liquid droplets.
+        </p>
+        <p>
+          This brief quantifies both errors objectively on a single reproducible benchmark: <strong>100.0 bar, 500.0 &deg;C expanding to 0.050 bar</strong> at <strong>&#x1E41; = 10.0 kg/s</strong>, dry isentropic efficiency <strong>&eta;<sub>dry</sub> = 0.850</strong>, and mechanical-generator efficiency <strong>&eta;<sub>mg</sub> = 0.985</strong>. All Model C results, Mollier diagrams, and state ledgers were executed and captured directly inside <strong>Flinke Thermofluid Studio v1.0.0</strong> (compiled offline <code>IAPWS-IF97</code> engine) and cross-checked independently against <code>CoolProp</code> (MIT). Models A and B are external theoretical comparison baselines.
+        </p>
+
+        <h2>2. Physical Loss Mechanisms Below the Saturation Curve</h2>
+        <p>When high-velocity LP steam crosses <strong>x = 1.0</strong>, three coupled physical mechanisms govern wet-stage degradation:</p>
+        <ol>
+          <li><strong>Wilson Line &amp; Non-Equilibrium Condensation:</strong> Transit times through LP nozzle rows are on the order of <strong>10<sup>&minus;4</sup> s</strong>. Homogeneous nucleation cannot keep pace with equilibrium saturation, so vapour remains supersaturated (subcooled by roughly <strong>30&ndash;40 K</strong>) until reaching the Wilson zone (<strong>x &approx; 0.96&ndash;0.97</strong>). Spontaneous condensation then produces irreversible shock-like heat release.</li>
+          <li><strong>Droplet Slip &amp; Aerodynamic Drag:</strong> Liquid water is roughly <strong>400&times; to 28,000&times;</strong> denser than surrounding LP vapour across <strong>4.4&ndash;0.05 bar</strong>. Whilst sub-micron fog tracks the vapour stream closely, coarse droplets shed from stator trailing edges cannot accelerate at the same rate; vapour must expend mechanical energy dragging these slow droplets forward, converting useful kinetic energy into internal friction loss.</li>
+          <li><strong>Rotor Braking &amp; Water-Droplet Erosion:</strong> Slow coarse droplets strike the convex leading edges of moving LP blades at negative incidence angles. Impacts impose braking torque (reducing net shaft power) and cause cumulative leading-edge erosion &mdash; motivating the classical industrial exhaust screening guideline <strong>x<sub>2</sub> &ge; 0.880</strong> (moisture <strong>y<sub>2</sub> &le; 12%</strong>).</li>
+        </ol>
+
+        <h2>3. Mathematical Formulation: Partitioned Wet-Only Baumann Rule</h2>
+        <p>
+          In 1921, Karl Baumann introduced an empirical correlation linking wet-stage efficiency reduction to mean moisture fraction. Consistent with <code>ASME PTC 6A</code> and Cotton (1998) practice, bulk equilibrium models must apply this penalty <strong>exclusively to the wet enthalpy drop below x = 1.0</strong>.
+        </p>
+
+        <h3>Step 1 &mdash; Locate the Saturation Crossing (x = 1.0)</h3>
+        <p>Bisect the intermediate crossing pressure between exhaust pressure (0.050 bar) and inlet pressure (capped at 220.4 bar) where the dry expansion line intersects the saturated vapour curve:</p>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <msub><mi>h</mi><mn>1</mn></msub>
+              <mo>&minus;</mo>
+              <msub><mi>&eta;</mi><mtext>dry</mtext></msub>
+              <mo>&sdot;</mo>
+              <mrow>
+                <mo>[</mo>
+                <msub><mi>h</mi><mn>1</mn></msub>
+                <mo>&minus;</mo>
+                <msub><mi>h</mi><mtext>is</mtext></msub>
+                <mo>(</mo><msub><mi>p</mi><mtext>cross</mtext></msub><mo>,</mo><msub><mi>s</mi><mn>1</mn></msub><mo>)</mo>
+                <mo>]</mo>
+              </mrow>
+              <mo>=</mo>
+              <msub><mi>h</mi><mtext>g</mtext></msub>
+              <mo>(</mo><msub><mi>p</mi><mtext>cross</mtext></msub><mo>)</mo>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 1: Saturation-crossing energy balance along the dry expansion line (Model C, IAPWS-IF97).</span>
+        </div>
+        <ul>
+          <li>Inlet state (<code>IAPWS-IF97</code>): <strong>h<sub>1</sub> = 3,375.06 kJ/kg</strong>, <strong>s<sub>1</sub> = 6.5993 kJ/(kg&middot;K)</strong></li>
+          <li>Isentropic exhaust (0.050 bar): <strong>h<sub>2s</sub> = 2,011.58 kJ/kg</strong>, <strong>&Delta;h<sub>is</sub> = 1,363.48 kJ/kg</strong></li>
+          <li>Saturation crossing: <strong>p<sub>cross</sub> = 4.377 bar</strong>, <strong>T<sub>sat</sub> = 146.89 &deg;C</strong>, <strong>h<sub>g</sub> = 2,742.14 kJ/kg</strong></li>
+          <li>Wet-region isentropic drop: <strong>&Delta;h<sub>is,wet</sub> = 618.87 kJ/kg</strong> (<strong>45.4%</strong> of total &Delta;h<sub>is</sub>)</li>
+        </ul>
+
+        <h3>Step 2 &mdash; Iterative Multiplicative Wet-Stage Efficiency</h3>
+        <p>Because the actual exhaust quality <strong>x<sub>2</sub></strong> depends on the wet-stage efficiency <strong>&eta;<sub>wet</sub></strong>, iterate to fixed-point convergence whilst partitioning the wet isentropic enthalpy drop along the inlet isentrope <strong>s<sub>1</sub></strong>:</p>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <msub><mi>&eta;</mi><mtext>wet</mtext></msub>
+              <mo>=</mo>
+              <msub><mi>&eta;</mi><mtext>dry</mtext></msub>
+              <mo>&sdot;</mo>
+              <mrow>
+                <mo>[</mo>
+                <mn>1</mn>
+                <mo>&minus;</mo>
+                <mi>&alpha;</mi>
+                <mo>&sdot;</mo>
+                <mrow>
+                  <mo>(</mo>
+                  <mn>1</mn>
+                  <mo>&minus;</mo>
+                  <mover><mi>x</mi><mo>&macr;</mo></mover>
+                  <mo>)</mo>
+                </mrow>
+                <mo>]</mo>
+              </mrow>
+              <mo>,</mo>
+              <mspace width="1.2em" />
+              <mover><mi>x</mi><mo>&macr;</mo></mover>
+              <mo>=</mo>
+              <mfrac>
+                <mrow><mn>1</mn><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow>
+                <mn>2</mn>
+              </mfrac>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 2: Multiplicative wet-stage Baumann efficiency with nominal factor &alpha; = 1.0 (literature range: 0.8&ndash;1.2).</span>
+        </div>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <msub><mi>h</mi><mn>2</mn></msub>
+              <mo>=</mo>
+              <msub><mi>h</mi><mtext>g</mtext></msub>
+              <mo>(</mo><msub><mi>p</mi><mtext>cross</mtext></msub><mo>)</mo>
+              <mo>&minus;</mo>
+              <msub><mi>&eta;</mi><mtext>wet</mtext></msub>
+              <mo>&sdot;</mo>
+              <mi>&Delta;</mi><msub><mi>h</mi><mtext>is,wet</mtext></msub>
+              <mo>,</mo>
+              <mspace width="1.2em" />
+              <msub><mi>&eta;</mi><mtext>ov</mtext></msub>
+              <mo>=</mo>
+              <mfrac>
+                <mrow><msub><mi>h</mi><mn>1</mn></msub><mo>&minus;</mo><msub><mi>h</mi><mn>2</mn></msub></mrow>
+                <mrow><mi>&Delta;</mi><msub><mi>h</mi><mtext>is</mtext></msub></mrow>
+              </mfrac>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 3: Exhaust enthalpy and overall turbine efficiency guaranteed monotonically &eta;<sub>ov</sub> &le; &eta;<sub>dry</sub>.</span>
+        </div>
+
+        <div class="callout emerald">
+          <strong>Independent Oracle Verification:</strong> Comparing live Flinke Thermofluid Studio v1.0.0 against <code>CoolProp</code> (MIT) yields <strong>|&Delta;h<sub>1</sub>| = 0.0690 kJ/kg</strong> and <strong>|&Delta;h<sub>2s</sub>| = 0.0428 kJ/kg</strong> &mdash; under <strong>0.002%</strong> relative discrepancy. CoolProp is used strictly as an independent check, never to replace the app&rsquo;s offline solver.
+        </div>
+
+        <h2>4. Three-Model Benchmark Comparison (p<sub>2</sub> = 0.050 bar, &alpha; = 1.0)</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-models-caption">
+          <table>
+            <caption id="tbl-models-caption">Table 1: Three-model comparison at 100.0 bar / 500.0 &deg;C &rarr; 0.050 bar (&#x1E41; = 10.0 kg/s, &eta;<sub>dry</sub> = 0.850, &eta;<sub>mg</sub> = 0.985)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">&eta;<sub>ov</sub> [%]</th>
+                <th scope="col">h<sub>2</sub> [kJ/kg]</th>
+                <th scope="col">x<sub>2</sub> [&minus;]</th>
+                <th scope="col">y<sub>2</sub> [%]</th>
+                <th scope="col">P<sub>e</sub> [MW<sub>e</sub>]</th>
+                <th scope="col">&Delta;P<sub>e</sub> vs C</th>
+                <th scope="col">Erosion Flag (x<sub>2</sub> &lt; 0.880)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A &middot; Constant Dry*</th>
+                <td>85.00%</td>
+                <td>2,216.10</td>
+                <td>0.8578</td>
+                <td>14.22%</td>
+                <td>11.416</td>
+                <td>+332.4 kW<sub>e</sub> (+3.00%)</td>
+                <td>Flagged (high moisture)</td>
+              </tr>
+              <tr>
+                <th scope="row">B &middot; Naive Global Baumann*</th>
+                <td>80.12%</td>
+                <td>2,282.62</td>
+                <td>0.8852</td>
+                <td>11.48%</td>
+                <td>10.761</td>
+                <td>&minus;322.8 kW<sub>e</sub> (&minus;2.91%)</td>
+                <td>False &ldquo;Safe&rdquo;</td>
+              </tr>
+              <tr class="highlight">
+                <th scope="row">C &middot; Flinke App (PTC 6A)</th>
+                <td>82.525%</td>
+                <td>2,249.85</td>
+                <td>0.8717</td>
+                <td>12.83%</td>
+                <td>11.083</td>
+                <td>Live App Reference</td>
+                <td>Flagged (Risk)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><em>*Models A and B are external theoretical comparison baselines; Flinke Thermofluid Studio executes Model C exclusively.</em></p>
+        <ul>
+          <li><strong>Model A</strong> overestimates <strong>generator output</strong> by <strong>+3.00%</strong> (+332.4 kW<sub>e</sub> on a 10.0 kg/s line &mdash; roughly <strong>+3.0 MW<sub>e</sub></strong> on a 100 MW<sub>e</sub>-class unit) and <strong>underpredicts condenser heat duty by 337.5 kW<sub>th</sub></strong> (equal to the internal shaft-power difference before applying &eta;<sub>mg</sub> = 0.985).</li>
+          <li><strong>Model B</strong> swings to the opposite bias (<strong>&minus;322.8 kW<sub>e</sub></strong>) <strong>and masks an LP erosion risk</strong>: penalising superheated stages retroactively dumps artificial friction heat into exhaust vapour, shifting x<sub>2</sub> from <strong>0.8717</strong> to <strong>0.8852</strong> and falsely clearing the <strong>0.880</strong> screening limit.</li>
+        </ul>
+        <p>
+          For Model C (live app), Second-Law entropy generation evaluates to <strong>&Delta;s<sub>gen</sub> = +0.7786 kJ/(kg&middot;K)</strong>, corresponding to a Gouy&ndash;Stodola exergy destruction of <strong>&#x116;<sub>dest</sub> = 2.321 MW</strong> at <strong>T<sub>0</sub> = 298.15 K</strong> (<strong>&eta;<sub>II</sub> = 82.90%</strong> on an internal blade-power basis).
+        </p>
+
+        <figure class="figure-block">
+          <img src="./img/fig02-live-app-turbine-output.png" alt="Unaltered Flinke Thermofluid Studio v1.0.0 MOD-01 Turbine Panel capture showing LP exhaust moisture erosion hazard alert, 11.083 MW generator power, 82.525% overall efficiency, and 0.8717 exhaust quality" width="960" height="1200" loading="lazy" />
+          <figcaption>Figure 2: Unaltered live capture from Flinke Thermofluid Studio v1.0.0 <code>MOD-01</code> Turbine Panel matching Table 1 and cross-checked against CoolProp.</figcaption>
+        </figure>
+
+        <h2>5. Condenser Backpressure Sensitivity (0.040&ndash;0.500 bar)</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-sweep-caption">
+          <table>
+            <caption id="tbl-sweep-caption">Table 2: Live MOD-01 vacuum sweep (100.0 bar, 500.0 &deg;C &rarr; p<sub>2</sub>, &alpha; = 1.0) vs external Model A baseline*</caption>
+            <thead>
+              <tr>
+                <th scope="col">p<sub>2</sub> [bar]</th>
+                <th scope="col">T<sub>sat</sub> [&deg;C]</th>
+                <th scope="col">x<sub>2</sub> (App)</th>
+                <th scope="col">&eta;<sub>ov</sub> [%]</th>
+                <th scope="col">P<sub>e</sub> [MW<sub>e</sub>]</th>
+                <th scope="col">Dry Bias* [kW<sub>e</sub>]</th>
+                <th scope="col">Bias [%]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">0.040</th>
+                <td>28.96</td>
+                <td>0.8677</td>
+                <td>82.39%</td>
+                <td>11.261</td>
+                <td>+356.2</td>
+                <td>+3.16%</td>
+              </tr>
+              <tr class="highlight">
+                <th scope="row">0.050</th>
+                <td>32.88</td>
+                <td>0.8717</td>
+                <td>82.525%</td>
+                <td>11.083</td>
+                <td>+332.4</td>
+                <td>+3.00%</td>
+              </tr>
+              <tr>
+                <th scope="row">0.080</th>
+                <td>41.51</td>
+                <td>0.8806</td>
+                <td>82.81%</td>
+                <td>10.694</td>
+                <td>+283.2</td>
+                <td>+2.65%</td>
+              </tr>
+              <tr>
+                <th scope="row">0.150</th>
+                <td>53.97</td>
+                <td>0.8935</td>
+                <td>83.20%</td>
+                <td>10.139</td>
+                <td>+219.6</td>
+                <td>+2.17%</td>
+              </tr>
+              <tr>
+                <th scope="row">0.500</th>
+                <td>81.32</td>
+                <td>0.9224</td>
+                <td>83.97%</td>
+                <td>8.950</td>
+                <td>+109.6</td>
+                <td>+1.22%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          A turbine operating marginally above <strong>x<sub>2</sub> = 0.880</strong> at <strong>0.080 bar</strong> (summer cooling water) drops below the <strong>0.880</strong> erosion screening threshold once winter vacuum deepens to <strong>0.050 bar</strong> or <strong>0.040 bar</strong>.
+        </p>
+
+        <h2>6. Epistemic Honesty: Uncertainty in Empirical Factor &alpha;</h2>
+        <p>
+          The Baumann coefficient <strong>&alpha;</strong> is not a universal constant. Literature values commonly span <strong>&alpha; &isin; [0.8, 1.2]</strong> depending on stage reaction, moisture-removal grooves, and drainage slots. Flinke Thermofluid Studio fixes <strong>&alpha; = 1.0</strong> (<code>ASME PTC 6A</code> default); external sensitivity evaluation across the range gives:
+        </p>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-alpha-caption">
+          <table>
+            <caption id="tbl-alpha-caption">Table 3: Baumann factor &alpha; uncertainty band at p<sub>2</sub> = 0.050 bar</caption>
+            <thead>
+              <tr>
+                <th scope="col">&alpha;</th>
+                <th scope="col">&eta;<sub>wet</sub> [%]</th>
+                <th scope="col">&eta;<sub>ov</sub> [%]</th>
+                <th scope="col">x<sub>2</sub> [&minus;]</th>
+                <th scope="col">P<sub>e</sub> [MW<sub>e</sub>]</th>
+                <th scope="col">Dry Bias vs Model A</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">0.8*</th>
+                <td>80.55%</td>
+                <td>82.98%</td>
+                <td>0.8691</td>
+                <td>11.144</td>
+                <td>+271.3 kW<sub>e</sub> (+2.43%)</td>
+              </tr>
+              <tr class="highlight">
+                <th scope="row">1.0 (Live App)</th>
+                <td>79.546%</td>
+                <td>82.525%</td>
+                <td>0.8717</td>
+                <td>11.083</td>
+                <td>+332.4 kW<sub>e</sub> (+3.00%)</td>
+              </tr>
+              <tr>
+                <th scope="row">1.2*</th>
+                <td>78.58%</td>
+                <td>82.09%</td>
+                <td>0.8741</td>
+                <td>11.024</td>
+                <td>+391.3 kW<sub>e</sub> (+3.55%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>7. Why Single Reheat Eliminates Most of the Penalty</h2>
+        <p>Repeating the identical live calculation inside Flinke Thermofluid Studio for a <strong>reheated LP admission</strong> (20.0 bar, 500.0 &deg;C &rarr; 0.050 bar, &eta;<sub>dry</sub> = 0.850, &alpha; = 1.0) shifts the saturation crossing from <strong>4.377 bar</strong> down to <strong>0.2131 bar</strong>:</p>
+        <ul>
+          <li>Exhaust quality rises from <strong>0.8717</strong> (12.83% moisture) to <strong>0.9546</strong> (4.54% moisture, <strong>Low / Safe</strong>).</li>
+          <li>Wet-region Baumann penalty shrinks from <strong>&minus;2.475 %-pts</strong> to <strong>&minus;0.3105 %-pts</strong> (<strong>&eta;<sub>ov</sub> = 84.69%</strong>).</li>
+          <li>Dry-model power overestimation falls from <strong>+3.00%</strong> to <strong>+0.37%</strong>.</li>
+          <li>Internal exergy destruction drops from <strong>2.321 MW</strong> to <strong>1.792 MW</strong> (<strong>&eta;<sub>II</sub> = 85.03%</strong> internal basis).</li>
+        </ul>
+
+        <figure class="figure-block">
+          <img src="./img/fig03-reheat-proof-checklist.png" alt="Live Flinke Thermofluid Studio v1.0.0 capture for LP reheat admission (20 bar, 500 C to 0.050 bar) showing exhaust quality 0.9546, Low (Safe) blade erosion status, and 3-point field audit checklist" width="960" height="1200" loading="lazy" />
+          <figcaption>Figure 3: Live reheat LP verification capture (no erosion alert, Low / Safe) alongside the 3-point field audit checklist.</figcaption>
+        </figure>
+
+        <h2>8. Field Audit Checklist &amp; Scope Limitations</h2>
+        <ol>
+          <li>Partition dry and wet expansion strictly at <strong>x = 1.0</strong> before applying any wetness correction.</li>
+          <li>Screen LP exhaust quality at the <strong>coldest expected winter condenser pressure</strong>, not solely the annual-mean design point.</li>
+          <li>Carry wet-corrected exhaust enthalpy <strong>h<sub>2a</sub></strong> into condenser heat duty: <strong>Q&#x0307;<sub>cond</sub> = &#x1E41;(h<sub>2a</sub> &minus; h<sub>f</sub>(p<sub>2</sub>))</strong>.</li>
+        </ol>
+        <div class="callout">
+          <strong>Scope Limitation:</strong> 1D bulk equilibrium Baumann models screen thermal trends and exhaust moisture levels. They do not resolve non-equilibrium droplet-size spectra, homogeneous nucleation rates, 3D transonic condensation shocks, or vendor-specific moisture-extraction efficiencies. Confirm LP exhaust limits with the approved OEM expansion line prior to detailed design.
+        </div>
+
+        <div class="cta-box">
+          <h3>Reproduce Every Model C Calculation Offline</h3>
+          <p>Run <code>MOD-01</code> Steam Turbine (ASME PTC 6 / PTC 6A), <code>MOD-02</code> Psychrometrics, and <code>MOD-03</code> Thermodynamic Cycles 100% offline on Android with zero telemetry and zero mandatory account inside <strong>Flinke Thermofluid Studio v1.0.0</strong>.</p>
+          <div class="nav-links">
+            <a class="nav-btn primary" href="https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid" target="_blank" rel="noopener noreferrer">Get on Google Play &nearr;</a>
+            <a class="nav-btn" href="https://github.com/flinkelabstechnologies/thermofluid-benchmarks/tree/main/briefs/01-wet-steam-turbine-baumann" target="_blank" rel="noopener noreferrer">GitHub Benchmark (LaTeX) &nearr;</a>
+          </div>
+        </div>
+
+        <h2>9. Primary Bibliography</h2>
+        <ol>
+          <li><strong>IAPWS R7-97(2012)</strong> &mdash; <cite>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam</cite>.</li>
+          <li><strong>Baumann, K. (1921)</strong> &mdash; <cite>Some Recent Developments in Large Steam Turbine Practice</cite>, <em>Journal of the Institution of Electrical Engineers</em>, Vol. 59, No. 302, pp. 565&ndash;623.</li>
+          <li><strong>ASME PTC 6 &amp; PTC 6A</strong> &mdash; <cite>Steam Turbines Performance Test Codes &amp; Appendix A</cite>.</li>
+          <li><strong>Cotton, K. C. (1998)</strong> &mdash; <cite>Evaluating and Improving Steam Turbine Performance</cite>, Cotton Fact Inc.</li>
+          <li><strong>Gyarmathy, G. (1962)</strong> &mdash; <cite>Foundations of a Theory of the Wet-Steam Turbine</cite> (<em>Grundlagen einer Theorie der Nassdampfturbine</em>), ETH Zurich Bulletin No. 6 (USAF trans. FTD-TT-63-785).</li>
+          <li><strong>Wilson, C. T. R. (1897)</strong> &mdash; <cite>Condensation of Water Vapour in the Presence of Dust-Free Air and Other Gases</cite>, <em>Phil. Trans. R. Soc. Lond. A</em>, Vol. 189, pp. 265&ndash;307.</li>
+          <li><strong>Bell, I. H., Wronski, J., Quoilin, S., &amp; Lemort, V. (2014)</strong> &mdash; <cite>Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library CoolProp</cite>, <em>Ind. Eng. Chem. Res.</em>, Vol. 53, No. 6, pp. 2498&ndash;2508.</li>
+        </ol>
+
+        <div class="callout">
+          <strong>Analytical Support Notice:</strong> Flinke Thermofluid Studio is provided &ldquo;AS IS&rdquo; for analytical engineering support and academic instruction only. Flinke Labs Technologies has no affiliation with or endorsement by ASME, IAPWS, ISO, or ASHRAE. Independent verification by a qualified professional engineer is mandatory prior to detailed design or safety-critical use.
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 Flinke Labs Technologies. All rights reserved.</span>
+      <span>
+        <a href="../../">Portal</a> &middot;
+        <a href="../">Technical Briefs</a> &middot;
+        <a href="../../privacy-policy.html">Privacy Policy</a> &middot;
+        <a href="../../eula.html">EULA (v1.1)</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
