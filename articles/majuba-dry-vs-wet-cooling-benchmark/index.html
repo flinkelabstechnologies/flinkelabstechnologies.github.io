@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Same Boiler, 56 MW Missing: Dry vs. Wet Cooling at Majuba Power Station — Flinke Thermofluid Studio</title>
+  <meta name="description" content="A first-principles audit of Majuba Power Station comparing direct dry air-cooled condensers (16.6 kPa) against wet cooling towers (6.0 kPa) using IAPWS-IF97, HEI 2629, ASME PTC 23, and ASHRAE RP-1485 inside Flinke Thermofluid Studio v1.0.0." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://flinkelabstechnologies.github.io/articles/majuba-dry-vs-wet-cooling-benchmark/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Same Boiler, 56 MW Missing: Dry vs. Wet Cooling at Majuba Power Station" />
+  <meta property="og:description" content="Live three-module IAPWS-IF97, HEI 2629, ASME PTC 23, and ASHRAE RP-1485 audit of Eskom Majuba Units 1–3 (dry ACC) versus Units 4–6 (wet cooling towers)." />
+  <meta property="og:url" content="https://flinkelabstechnologies.github.io/articles/majuba-dry-vs-wet-cooling-benchmark/" />
+  <meta property="og:image" content="https://flinkelabstechnologies.github.io/articles/majuba-dry-vs-wet-cooling-benchmark/img/fig01-majuba-ts-overview.png" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/editorial.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Same Boiler, 56 MW Missing: Dry vs. Wet Cooling at Majuba Power Station",
+    "description": "A first-principles audit of Majuba Power Station comparing direct dry air-cooled condensers (16.6 kPa) against natural-draught wet cooling towers (6.0 kPa) across IAPWS-IF97, HEI 2629, ASME PTC 23, and ASHRAE RP-1485.",
+    "url": "https://flinkelabstechnologies.github.io/articles/majuba-dry-vs-wet-cooling-benchmark/",
+    "image": "https://flinkelabstechnologies.github.io/articles/majuba-dry-vs-wet-cooling-benchmark/img/fig01-majuba-ts-overview.png",
+    "datePublished": "2027-01-02",
+    "dateModified": "2027-01-02",
+    "inLanguage": "en-GB",
+    "about": [
+      "Dry Cooling",
+      "Air-Cooled Condenser",
+      "IAPWS-IF97",
+      "HEI 2629",
+      "ASME PTC 23",
+      "ASHRAE RP-1485",
+      "Steam Surface Condenser",
+      "Majuba Power Station"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "Flinke Labs Technologies",
+      "url": "https://flinkelabstechnologies.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Flinke Labs Technologies",
+      "url": "https://flinkelabstechnologies.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://flinkelabstechnologies.github.io/favicon.svg"
+      }
+    },
+    "mentions": {
+      "@type": "SoftwareApplication",
+      "name": "Flinke Thermofluid Studio",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Android, Windows",
+      "softwareVersion": "1.0.0",
+      "url": "https://flinkelabstechnologies.github.io/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Flinke Labs Technologies</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Technical Briefs</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Brief 02 &middot; Majuba Dry vs. Wet Cooling</span>
+      </nav>
+      <div class="badge-row">
+        <span class="badge">TECHNICAL BRIEF 02</span>
+        <span class="badge">IAPWS-IF97</span>
+        <span class="badge">HEI 2629 &amp; PTC 23</span>
+        <span class="badge">ASHRAE RP-1485</span>
+      </div>
+      <h1>Same Boiler, 56 MW Missing: Dry vs. Wet Cooling at Majuba Power Station</h1>
+      <p class="lead">
+        A controlled comparison of Eskom&rsquo;s Majuba Units 1&ndash;3 (direct air-cooled condensers) against Units 4&ndash;6 (wet cooling towers), executed live across all three offline modules of <strong>Flinke Thermofluid Studio v1.0.0</strong> and cross-checked against open reference oracles.
+      </p>
+      <p class="meta-line">Published 2 January 2027 &middot; Flinke Labs Technologies &middot; Language: Scientific British English (en-GB)</p>
+      <nav class="nav-links" aria-label="Quick actions">
+        <a class="nav-btn primary" href="https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid" target="_blank" rel="noopener noreferrer">Run Offline on Android</a>
+        <a class="nav-btn" href="https://github.com/flinkelabstechnologies/thermofluid-benchmarks/tree/main/briefs/02-majuba-dry-vs-wet-cooling" target="_blank" rel="noopener noreferrer">View GitHub Benchmark</a>
+        <a class="nav-btn" href="../">All Technical Briefs</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="article-card">
+        <figure class="figure-block">
+          <img src="./img/fig01-majuba-ts-overview.png" alt="Temperature-entropy (T–s) single-reheat Rankine overlay comparing Majuba wet cooling (6.0 kPa, 36.16 °C) against direct dry cooling (16.6 kPa, 56.09 °C), highlighting the +19.93 K lost-work cold-end band" width="960" height="1200" fetchpriority="high" />
+          <figcaption>Figure 1: Single-reheat <em>T&ndash;s</em> cycle overlay (161 bar / 535 &deg;C / 38 bar / 535 &deg;C, <code>IAPWS-IF97</code>) isolating the +19.93 K cold-sink tax between Majuba Units 4&ndash;6 (6.0 kPa) and Units 1&ndash;3 (16.6 kPa).</figcaption>
+        </figure>
+
+        <h2>1. A Controlled Experiment on the South African Highveld</h2>
+        <p>
+          Popular wisdom blames the forty-eight air-cooled condenser fans for the output penalty of dry cooling. At Majuba Power Station in Mpumalanga, South Africa, total unit auxiliary load tells a quieter story: <strong>45 MW</strong> on the dry-cooled units against <strong>44 MW</strong> on their wet-cooled twins &mdash; a 1 MW gap across otherwise identical motor-driven boiler feed pump layouts. The missing <strong>56 MW</strong> belongs to thermodynamics.
+        </p>
+        <p>
+          Published in Henderson (OECD/IEA, 2007, pp. 110&ndash;120), Majuba provides an unusually clean single-site comparison. Six subcritical once-through tower boilers fire the same high-ash bituminous coal (~31.2% ash as received) and deliver identical steam parameters at boiler exit (<strong>17.2 MPa / 540 &deg;C / 540 &deg;C</strong>) and turbine inlet (<strong>16.1 MPa / 535 &deg;C / 535 &deg;C</strong>) across six feedwater-heating stages to <strong>248 &deg;C</strong>. Only the cold end differs.
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="t1-majuba-plant" class="table-wrapper">
+          <table>
+            <caption id="t1-majuba-plant">Table 1: Published design comparison of Majuba Units 1&ndash;3 versus Units 4&ndash;6 (Henderson, OECD/IEA, 2007, Tables 17&ndash;18 &amp; pp. 111&ndash;119).</caption>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Units 1&ndash;3 (Direct Dry ACC)</th>
+                <th>Units 4&ndash;6 (Wet Cooling)</th>
+                <th>Difference (Dry &minus; Wet)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Heat-rejection hardware</th><td>A-frame ACC, 48 forced-draught fans</td><td>3 &times; 153 m natural-draught towers</td><td>&mdash;</td></tr>
+              <tr><th scope="row">Turbine-inlet steam</th><td>16.1 MPa / 535 &deg;C / 535 &deg;C</td><td>16.1 MPa / 535 &deg;C / 535 &deg;C</td><td>Matched</td></tr>
+              <tr><th scope="row">Condenser pressure (design)</th><td>16.6 kPa (56.09 &deg;C)</td><td>6.0 kPa (36.16 &deg;C)</td><td>+10.6 kPa (+19.93 K)</td></tr>
+              <tr><th scope="row">Gross output at MCR</th><td>657 MW</td><td>713 MW</td><td>&minus;56 MW (&minus;7.85%)</td></tr>
+              <tr><th scope="row">Total unit auxiliary load</th><td>45 MW</td><td>44 MW</td><td>+1 MW</td></tr>
+              <tr><th scope="row">Net sent-out output</th><td>612 MW</td><td>669 MW</td><td>&minus;57 MW (&minus;8.52%)</td></tr>
+              <tr><th scope="row">Design net efficiency (LHV)</th><td>~35%</td><td>~37%</td><td>&minus;2 %-pts</td></tr>
+              <tr><th scope="row">Specific water consumption</th><td>~0.4 L/kWh</td><td>~2.5 L/kWh</td><td>~84% water saving</td></tr>
+              <tr class="highlight"><th scope="row">Seasonal backpressure envelope</th><td>13.4&ndash;41.5 kPa (620&ndash;657 MW)</td><td>3.2&ndash;8.4 kPa (704&ndash;713 MW)</td><td>37 MW vs. 9 MW span</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Cold-End Thermodynamics &amp; Reheat-Pressure Invariance</h2>
+        <p>
+          For an ideal single-reheat Rankine cycle between turbine inlet (3), reheat outlet (5), and condenser saturation (1), net specific work and thermal efficiency evaluate directly from <code>IAPWS-IF97</code> state properties:
+        </p>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <msub><mi>w</mi><mtext>net</mtext></msub>
+              <mo>=</mo>
+              <mo>(</mo><msub><mi>h</mi><mn>3</mn></msub><mo>&minus;</mo><msub><mi>h</mi><mn>4</mn></msub><mo>)</mo>
+              <mo>+</mo>
+              <mo>(</mo><msub><mi>h</mi><mn>5</mn></msub><mo>&minus;</mo><msub><mi>h</mi><mn>6</mn></msub><mo>)</mo>
+              <mo>&minus;</mo>
+              <mo>(</mo><msub><mi>h</mi><mn>2</mn></msub><mo>&minus;</mo><msub><mi>h</mi><mn>1</mn></msub><mo>)</mo>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 1: Ideal single-reheat net specific work [kJ/kg] (reversible pump and turbines).</span>
+        </div>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <msub><mi>&eta;</mi><mtext>id</mtext></msub>
+              <mo>=</mo>
+              <mfrac>
+                <msub><mi>w</mi><mtext>net</mtext></msub>
+                <mrow>
+                  <mo>(</mo><msub><mi>h</mi><mn>3</mn></msub><mo>&minus;</mo><msub><mi>h</mi><mn>2</mn></msub><mo>)</mo>
+                  <mo>+</mo>
+                  <mo>(</mo><msub><mi>h</mi><mn>5</mn></msub><mo>&minus;</mo><msub><mi>h</mi><mn>4</mn></msub><mo>)</mo>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 2: Ideal thermal efficiency &mdash; used solely for relative cold-sink sensitivity, never equated to plant net LHV.</span>
+        </div>
+        <p>
+          Raising condenser pressure from <strong>6.0 kPa</strong> (<em>T</em><sub>sat</sub> = 36.16 &deg;C) to <strong>16.6 kPa</strong> (<em>T</em><sub>sat</sub> = 56.09 &deg;C) imposes a <strong>+19.93 K</strong> sink-temperature increase. At turbine-inlet conditions (161 bar / 535 &deg;C / 38 bar / 535 &deg;C), ideal net specific work falls from <strong>1,699.0</strong> to <strong>1,568.1 kJ/kg</strong> (<strong>&minus;7.71%</strong>; &Delta;&eta;<sub>id</sub> = &minus;2.53 %-pts), matching Majuba&rsquo;s measured <strong>&minus;7.85%</strong> gross output drop within 0.14 %-pts.
+        </p>
+        <p>
+          Because the IEA source does not publish exact cold-reheat pressure <em>p</em><sub>rh</sub>, Table 2 sweeps <em>p</em><sub>rh</sub> from <strong>30 to 45 bar</strong>. The relative cold-sink penalty remains invariant across the entire range. Inside <strong>Flinke Thermofluid Studio v1.0.0</strong> (<code>MOD-03 Reheat 6-St</code>, boiler-exit slider notch 172 / 540 / 38 / 540 bar at 0.060 vs. 0.165 bar), live cycle efficiency shifts from <strong>45.326%</strong> to <strong>42.825%</strong> (&minus;2.50 %-pts; maximum oracle difference <strong>0.0005 %-pts</strong>).
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="t2-prh-sweep" class="table-wrapper">
+          <table>
+            <caption id="t2-prh-sweep">Table 2: Reheat-pressure invariance sweep (161 bar / 535 &deg;C / 535 &deg;C; 6.0 kPa wet vs. 16.6 kPa dry, IAPWS-IF97).</caption>
+            <thead>
+              <tr>
+                <th>Reheat Pressure <em>p</em><sub>rh</sub> [bar]</th>
+                <th>&eta;<sub>id</sub> Wet [%]</th>
+                <th>&eta;<sub>id</sub> Dry [%]</th>
+                <th>&Delta;&eta;<sub>id</sub> [%-pts]</th>
+                <th>&Delta;<em>w</em><sub>net</sub> [%]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">30.0</th><td>45.03</td><td>42.48</td><td>&minus;2.55</td><td>&minus;7.72</td></tr>
+              <tr><th scope="row">35.0</th><td>45.05</td><td>42.51</td><td>&minus;2.54</td><td>&minus;7.71</td></tr>
+              <tr class="highlight"><th scope="row">38.0 (baseline)</th><td>45.06</td><td>42.53</td><td>&minus;2.53</td><td>&minus;7.71</td></tr>
+              <tr><th scope="row">40.0</th><td>45.06</td><td>42.53</td><td>&minus;2.53</td><td>&minus;7.71</td></tr>
+              <tr><th scope="row">45.0</th><td>45.04</td><td>42.52</td><td>&minus;2.52</td><td>&minus;7.71</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Scope Separation:</strong> <code>MOD-03</code> assumes reversible turbomachinery (&eta;<sub>t</sub> = &eta;<sub>p</sub> = 100%) and omits the six-stage feedwater-heating train, producing <strong>45.1%</strong> ideal efficiency versus <strong>~37%</strong> sent-out plant LHV. Comparing relative deltas cancels the matched boilers, coal quality, and auxiliary equipment.
+        </div>
+
+        <h2>3. Exhaust Specific Volume, LP Blading &amp; Baumann Wetness</h2>
+        <p>
+          Condenser pressure alters not only enthalpy drop, but also exhaust volumetric flow. Table 3 summarises live <code>MOD-01</code> wet-region-only Baumann steam turbine runs (<code>ASME PTC 6A</code>, single-cylinder IP/LP expansion from 38.0 bar / 535.0 &deg;C, &eta;<sub>dry</sub> = 90%, &eta;<sub>mg</sub> = 98.5%, <em>p</em><sub>cross</sub> = 0.6875 bar) at condenser flow <strong>&#x1E41; = 407.0 kg/s</strong>.
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="t3-lp-turb" class="table-wrapper">
+          <table>
+            <caption id="t3-lp-turb">Table 3: Live <code>MOD-01</code> IP/LP expansion across Majuba&rsquo;s three operating backpressures (38.0 bar / 535.0 &deg;C, &#x1E41; = 407.0 kg/s).</caption>
+            <thead>
+              <tr>
+                <th>Operating Point</th>
+                <th><em>p</em><sub>2</sub> [kPa]</th>
+                <th><em>P</em><sub>gen</sub> [MW]</th>
+                <th>&eta;<sub>ov</sub> [%]</th>
+                <th><em>x</em><sub>2</sub> [&minus;]</th>
+                <th><em>v</em><sub>2</sub> [m&sup3;/kg]</th>
+                <th><em>V&#x0307;</em><sub>2</sub> [m&sup3;/s]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight"><th scope="row">Wet Design (Units 4&ndash;6)</th><td>6.0</td><td>465.667</td><td>89.03</td><td>0.9170</td><td>21.77</td><td>8,858.5</td></tr>
+              <tr><th scope="row">Dry Design (Units 1&ndash;3)</th><td>16.6</td><td>421.536</td><td>89.58</td><td>0.9469</td><td>8.63</td><td>3,511.2</td></tr>
+              <tr><th scope="row">Dry Hot Day (34 &deg;C)</th><td>41.5</td><td>376.205</td><td>89.93</td><td>0.9792</td><td>3.78</td><td>1,537.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Moving from 6.0 kPa to 16.6 kPa shrinks actual exhaust specific volume by <strong>&minus;60.4%</strong> (21.77 &rarr; 8.63 m&sup3;/kg), explaining from first principles why the wet-cooled turbines require <strong>5 LP stages per flow</strong> whereas the higher-backpressure dry-cooled units carry <strong>4 LP stages per flow</strong> (Henderson, p. 116). Lower backpressure buys power at the cost of higher exhaust moisture (<strong>8.3%</strong> wet vs. <strong>5.3%</strong> dry vs. <strong>2.1%</strong> hot day).
+        </p>
+
+        <h2>4. Right on the HEI 2629 Pinch Floor: Wet Surface Condenser Audit</h2>
+        <p>
+          Majuba&rsquo;s wet-cooled units condense exhaust steam at <strong>6.0 kPa</strong> (<em>T</em><sub>sat</sub> = 36.160 &deg;C) using recirculated tower water entering at <strong>21.7 &deg;C</strong> and leaving at <strong>33.4 &deg;C</strong>. The key terminal differences and logarithmic mean temperature difference are:
+        </p>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <mtext>TTD</mtext><mo>=</mo><msub><mi>T</mi><mtext>sat</mtext></msub><mo>&minus;</mo><msub><mi>T</mi><mtext>cw,out</mtext></msub><mo>=</mo><mn>2.760</mn><mspace width="0.25em"/><mtext>K</mtext>
+              <mo>,</mo><mspace width="1.2em"/>
+              <mtext>ITD</mtext><mo>=</mo><msub><mi>T</mi><mtext>sat</mtext></msub><mo>&minus;</mo><msub><mi>T</mi><mtext>cw,in</mtext></msub><mo>=</mo><mn>14.460</mn><mspace width="0.25em"/><mtext>K</mtext>
+              <mo>,</mo><mspace width="1.2em"/>
+              <msub><mrow><mi>&Delta;</mi><mi>T</mi></mrow><mtext>lm</mtext></msub>
+              <mo>=</mo>
+              <mfrac>
+                <mrow><mtext>ITD</mtext><mo>&minus;</mo><mtext>TTD</mtext></mrow>
+                <mrow><mi>ln</mi><mo>(</mo><mtext>ITD</mtext><mo>/</mo><mtext>TTD</mtext><mo>)</mo></mrow>
+              </mfrac>
+              <mo>=</mo>
+              <mn>7.065</mn><mspace width="0.25em"/><mtext>K</mtext>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 3: Surface condenser terminal differences and LMTD (HEI 2629, 11th Ed., 2012).</span>
+        </div>
+        <p>
+          Inferred condenser flow (<strong>407.0 kg/s</strong> at live exhaust quality <strong><em>x</em> = 0.917</strong>, corresponding to an implied boiler efficiency <em>&eta;</em><sub>B</sub> &approx; <strong>89.9% LHV</strong> at 713 MW gross / 669 MW net / 37% net LHV) yields <strong>901.389 MW</strong> rejected heat duty, <strong>18,426.5 kg/s</strong> (66,479 m&sup3;/h) cooling-water circulation, and <em>UA</em> = <strong>127,587 kW/K</strong>. At <strong>TTD = 2.760 K (4.97 &deg;F)</strong>, the unit sits squarely on the <code>HEI 2629 (2012) &sect;4.1.2</code> practical floor of <strong>5 &deg;F (2.78 K)</strong>, triggering the studio&rsquo;s automatic <strong>2.800 K</strong> advisory.
+        </p>
+
+        <figure class="figure-block">
+          <img src="./img/fig02-live-condenser-hei2629.png" alt="T–Q condensation pinch profile beside an unretouched live capture of Flinke Thermofluid Studio v1.0.0 MOD-01 Surface Condenser displaying the HEI 2629 TTD advisory at 2.760 K" width="960" height="1200" loading="lazy" />
+          <figcaption>Figure 2: Side-by-side <em>T&ndash;Q</em> pinch diagram and unretouched live capture from <code>MOD-01</code> Surface Condenser (6.0 kPa, <em>x</em> = 0.917, CW 21.7 &rarr; 33.4 &deg;C, 0.00 K subcooling).</figcaption>
+        </figure>
+
+        <h2>5. Highveld Altitude, Cooling-Tower Merkel Closure &amp; Hot-Day ACC Derating</h2>
+        <p>
+          Wet cooling towers reject latent heat toward the ambient <strong>wet-bulb temperature</strong>, whereas direct air-cooled condensers reject sensible heat toward ambient <strong>dry-bulb temperature</strong>. Inside <code>MOD-02</code> (<code>B5: CTI Tower</code>), fill sizing evaluates the <code>ASME PTC 23-2003</code> four-point Chebyshev Merkel integral:
+        </p>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <mfrac><mrow><mi>K</mi><mi>a</mi><mi>V</mi></mrow><mi>L</mi></mfrac>
+              <mo>=</mo>
+              <mfrac><mrow><mi>&Delta;</mi><msub><mi>h</mi><mi>w</mi></msub></mrow><mn>4</mn></mfrac>
+              <munder><mo>&sum;</mo><mrow><mi>&xi;</mi><mo>&isin;</mo><mo>{</mo><mn>0.1</mn><mo>,</mo><mn>0.4</mn><mo>,</mo><mn>0.6</mn><mo>,</mo><mn>0.9</mn><mo>}</mo></mrow></munder>
+              <mfrac><mn>1</mn><mrow><msub><mi>h</mi><mtext>sat</mtext></msub><mo>(</mo><msub><mi>T</mi><mrow><mi>w</mi><mo>,</mo><mi>&xi;</mi></mrow></msub><mo>)</mo><mo>&minus;</mo><msub><mi>h</mi><mrow><mi>a</mi><mo>,</mo><mi>&xi;</mi></mrow></msub></mrow></mfrac>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 4: ASME PTC 23 four-point Chebyshev Merkel number evaluated with real moist-air enthalpy (ASHRAE RP-1485).</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="t4-highveld-air" class="table-wrapper">
+          <table>
+            <caption id="t4-highveld-air">Table 4: Representative Highveld psychrometric states (<em>z</em> = 1,650 m, <em>p</em><sub>atm</sub> = 83.01 kPa; parametric RH, ASHRAE RP-1485).</caption>
+            <thead>
+              <tr>
+                <th>Condition</th>
+                <th><em>T</em><sub>db</sub> / RH</th>
+                <th><em>T</em><sub>wb</sub> [&deg;C]</th>
+                <th><em>&rho;</em><sub>air</sub> [kg/m&sup3;]</th>
+                <th><em>W</em> [g/kg]</th>
+                <th>ACC ITD [K]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Sea level (reference)</th><td>20 &deg;C / 50%</td><td>13.78</td><td>1.199</td><td>7.29</td><td>&mdash;</td></tr>
+              <tr class="highlight"><th scope="row">Design Highveld</th><td>20 &deg;C / 50%</td><td>13.30</td><td>0.982 (&minus;18.2%)*</td><td>8.92</td><td>36.09</td></tr>
+              <tr><th scope="row">Hot summer afternoon</th><td>34 &deg;C / 30%</td><td>20.02</td><td>0.935 (&minus;4.8%)&dagger;</td><td>12.25</td><td>42.74</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--muted);">*Versus sea-level density (1.199 kg/m&sup3;). &dagger;Versus 20 &deg;C Highveld design density (0.982 kg/m&sup3;).</p>
+
+        <p>
+          With <em>L/G</em> = 1.20 and cycles of concentration <strong>CoC = 5.0</strong> (matching Henderson&rsquo;s 80% evaporative share of tower water demand), live <code>MOD-02 B5</code> gives <strong><em>KaV/L</em> = 1.582</strong>, <strong>Approach = 8.40 K</strong>, and evaporation of <strong>307.2 kg/s (1,106 t/h)</strong> &mdash; consistent with the published benchmark of <em>&ldquo;over 1,000 t/h at design point&rdquo;</em>. Total make-up of <strong>1,383 t/h</strong> equates to <strong>2.07 L/kWh</strong> net; adding 0.40 L/kWh non-cooling cycle/ash water yields <strong>2.47 L/kWh</strong> versus the published <strong>~2.5 L/kWh</strong> wet total.
+        </p>
+        <p>
+          On a <strong>34 &deg;C / 30% RH</strong> Highveld afternoon (20.02 &deg;C wet-bulb), <strong>+14 K</strong> warmer inlet air lifts condensing temperature directly whilst <strong>&minus;4.8%</strong> lower air density (0.982 &rarr; 0.935 kg/m&sup3;) and <strong>+37 MW</strong> extra rejected heat widen ITD from 36.1 to 42.7 K &mdash; pushing ACC backpressure to <strong>41.5 kPa (76.7 &deg;C)</strong> and reducing dry-cooled gross output from 657 to 620 MW (<strong>&minus;37 MW</strong>), versus a 9 MW seasonal span on the wet-cooled units.
+        </p>
+
+        <figure class="figure-block">
+          <img src="./img/fig03-highveld-tower-seasonal.png" alt="Highveld psychrometric comparison table, ASME PTC 23 cooling-tower evaporation closure (1,106 t/h), ACC hot-day derating (−37 MW), and seasonal condenser backpressure axis" width="960" height="1200" loading="lazy" />
+          <figcaption>Figure 3: Highveld altitude density comparison, live <code>MOD-02 B5</code> cooling-tower water closure, and measured seasonal backpressure envelope (Henderson, p. 117).</figcaption>
+        </figure>
+
+        <h2>6. Auditable Oracle Parity &amp; Scope Boundaries</h2>
+        <div tabindex="0" role="region" aria-labelledby="t5-oracle-audit" class="table-wrapper">
+          <table>
+            <caption id="t5-oracle-audit">Table 5: Complete three-module live verification matrix (Flinke Thermofluid Studio v1.0.0 vs. independent Python oracles).</caption>
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Live App Result (<code>v1.0.0</code>)</th>
+                <th>Independent Oracle</th>
+                <th>Max &Delta;</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>MOD-01</code> LP Turbine (Wet)</th><td>465.667 MW, <em>x</em><sub>2</sub> = 0.9170</td><td>465.667 MW, 0.9170</td><td>0.0001%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-01</code> LP Turbine (Dry)</th><td>421.536 MW, <em>x</em><sub>2</sub> = 0.9469</td><td>421.536 MW, 0.9469</td><td>0.0000%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-01</code> LP Turbine (Hot)</th><td>376.205 MW, <em>x</em><sub>2</sub> = 0.9792</td><td>376.205 MW, 0.9792</td><td>0.0000%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-01</code> Condenser</th><td>901.389 MW, TTD 2.760 K, LMTD 7.065 K</td><td>901.389 MW, 2.760 K, 7.065 K</td><td>0.011%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-02</code> CTI Tower (B5)</th><td><em>KaV/L</em> 1.582, 307.2 kg/s evap</td><td>1.580, 307.1 kg/s evap</td><td>0.129%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-03</code> Reheat (172/540/38/540)</th><td>45.326% vs. 42.825%</td><td>45.326% vs. 42.825%</td><td>0.0005 pts</td><td>Verified</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Isolates the cold sink:</strong> quantifies the steady-state thermodynamic penalty between matched boilers at Majuba.</li>
+          <li><strong>Excludes site degradation:</strong> does not model ACC fin-tube fouling, wind recirculation, or two-shifting start-up losses.</li>
+          <li><strong>Discloses inferred parameters:</strong> condenser mass flow (407 kg/s), Highveld elevation (1,650 m), RH (30&ndash;50%), <em>L/G</em> (1.20), and CoC (5.0) are parametric or inferred from published gross MW and 80% tower evaporation share.</li>
+        </ul>
+
+        <h2>7. Primary References &amp; Reproduction</h2>
+        <p>Dry cooling saves water; it does not negotiate with Carnot.</p>
+        <ol>
+          <li>Henderson, C. (2007). <em>Fossil Fuel-Fired Power Generation: Case Studies of Recently Constructed Coal- and Gas-Fired Power Plants</em>. OECD/IEA, pp. 110&ndash;120.</li>
+          <li>IAPWS R7-97 (2012). <em>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam</em>.</li>
+          <li>HEI 2629 (2012). <em>Standards for Steam Surface Condensers</em>, 11th Ed., &sect;4.1.2 (minimum practical TTD of 5 &deg;F / 2.78 K).</li>
+          <li>HEI 3087 (2011) &amp; ASME PTC 30.1-2007. <em>Air-Cooled Steam Condensers</em>.</li>
+          <li>ASME PTC 23-2003. <em>Atmospheric Water Cooling Equipment</em> (Merkel integral formulation).</li>
+          <li>ASHRAE RP-1485 (2009). <em>Thermodynamic Properties of Real Moist Air, Dry Air, Steam, Water, and Ice</em>.</li>
+        </ol>
+
+        <div class="cta-box">
+          <h3>Reproduce Offline in Flinke Thermofluid Studio v1.0.0</h3>
+          <p>
+            Run <code>MOD-01</code> (LP Turbine &amp; HEI 2629 Condenser), <code>MOD-02</code> (B5 CTI Tower), and <code>MOD-03</code> (Reheat 6-St) directly on Android &mdash; 100% offline, zero telemetry, zero ads.
+          </p>
+          <div class="nav-links">
+            <a class="nav-btn primary" href="https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
+            <a class="nav-btn" href="https://github.com/flinkelabstechnologies/thermofluid-benchmarks/tree/main/briefs/02-majuba-dry-vs-wet-cooling" target="_blank" rel="noopener noreferrer">GitHub Verification Brief</a>
+            <a class="nav-btn" href="https://www.linkedin.com/company/flinkelabs" target="_blank" rel="noopener noreferrer">Follow on LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="callout emerald">
+          <strong>Non-Affiliation &amp; Analytical Support Notice:</strong> Flinke Labs Technologies has no affiliation with or endorsement by OECD/IEA, Eskom, ASME, IAPWS, HEI, or ASHRAE. Flinke Thermofluid Studio is provided &ldquo;AS IS&rdquo; for analytical support and academic instruction only. Independent verification by a qualified professional engineer is mandatory prior to detailed design or safety-critical use.
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2027 Flinke Labs Technologies. All rights reserved.</span>
+      <span>
+        <a href="../../">Portal</a> &middot;
+        <a href="../">Technical Briefs</a> &middot;
+        <a href="../../privacy-policy.html">Privacy Policy</a> &middot;
+        <a href="../../eula.html">EULA (v1.1)</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
