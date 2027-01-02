@@ -14,6 +14,7 @@
   - Module 03 (Thermodynamic Cycles & Flowsheet CAD): Rankine, Brayton, Otto, Diesel, Dual, Atkinson, Miller, Stirling, Carnot, VCRS evaluations, Gouy–Stodola exergy auditing, BS ISO 14084-2 / DIN 2481 PFDs, Mode F ideal flowsheet CAD.
 
 ## Published Engineering Technical Briefs
+- [Technical Brief 02 — Same Boiler, 56 MW Missing: Dry vs. Wet Cooling at Majuba Power Station](https://flinkelabstechnologies.github.io/articles/majuba-dry-vs-wet-cooling-benchmark/): Controlled single-site audit of Majuba Units 1–3 (direct dry ACC, 16.6 kPa) versus Units 4–6 (three 153 m wet cooling towers, 6.0 kPa), combining IAPWS-IF97 single-reheat sensitivity (−7.71% work vs −7.85% gross loss), MOD-01 LP Baumann exhaust shrinkage (−60.4%), HEI 2629 §4.1.2 condenser pinch check (TTD = 2.76 K), and MOD-02 ASHRAE RP-1485 / ASME PTC 23 Highveld cooling-tower closure (1,106 t/h evaporation, 2.47 vs ~2.5 L/kWh).
 - [Technical Brief 01 — Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output](https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/): Three-model IAPWS-IF97 benchmark (constant dry efficiency vs naive global Baumann vs partitioned wet-region ASME PTC 6A Baumann), condenser vacuum sweep (0.040–0.500 bar), Baumann factor α ∈ [0.8, 1.2] uncertainty analysis, LP reheat mitigation, and verified primary references.
 
 ## Public Verification Benchmarks (GitHub)
