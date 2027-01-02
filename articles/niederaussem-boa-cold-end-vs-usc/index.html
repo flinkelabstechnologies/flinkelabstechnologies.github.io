@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why a 200 m Cooling Tower Beat Ultra-Supercritical Steam: Niederaussem BoA — Flinke Thermofluid Studio</title>
+  <meta name="description" content="A first-principles audit of RWE Power Niederaussem Unit K (BoA) comparing cold-end gains (+3.1 %-pts) against ultra-supercritical steam (+1.3 %-pts) using IAPWS-IF97, HEI 2629, ASME PTC 23, ASHRAE RP-1485, and ISO 10628-2 inside Flinke Thermofluid Studio v1.0.0." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://flinkelabstechnologies.github.io/articles/niederaussem-boa-cold-end-vs-usc/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why a 200 m Cooling Tower Beat Ultra-Supercritical Steam: Niederaussem BoA" />
+  <meta property="og:description" content="Live three-module IAPWS-IF97, HEI 2629, ASME PTC 23, and ISO 10628-2 audit of RWE Niederaussem Unit K (BoA): 67 oracle checks, max residual 0.1035%." />
+  <meta property="og:url" content="https://flinkelabstechnologies.github.io/articles/niederaussem-boa-cold-end-vs-usc/" />
+  <meta property="og:image" content="https://flinkelabstechnologies.github.io/articles/niederaussem-boa-cold-end-vs-usc/img/fig01-niederaussem-boa-overview.png" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/editorial.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Why a 200 m Cooling Tower Beat Ultra-Supercritical Steam: Niederaussem BoA",
+    "description": "A first-principles audit of RWE Power Niederaussem Unit K (BoA) contrasting cold-end improvements (+3.1 %-pts) against ultra-supercritical steam parameters (+1.3 %-pts) across IAPWS-IF97, HEI 2629, ASME PTC 23, ASHRAE RP-1485, and ISO 10628-2.",
+    "url": "https://flinkelabstechnologies.github.io/articles/niederaussem-boa-cold-end-vs-usc/",
+    "image": "https://flinkelabstechnologies.github.io/articles/niederaussem-boa-cold-end-vs-usc/img/fig01-niederaussem-boa-overview.png",
+    "datePublished": "2027-01-02",
+    "dateModified": "2027-01-02",
+    "inLanguage": "en-GB",
+    "about": [
+      "Ultra-Supercritical Steam",
+      "Niederaussem Unit K",
+      "Dual-Pressure Surface Condenser",
+      "IAPWS-IF97",
+      "HEI 2629",
+      "ASME PTC 23",
+      "ASHRAE RP-1485",
+      "ISO 10628-2",
+      "Natural-Draught Cooling Tower"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "Flinke Labs Technologies",
+      "url": "https://flinkelabstechnologies.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Flinke Labs Technologies",
+      "url": "https://flinkelabstechnologies.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://flinkelabstechnologies.github.io/favicon.svg"
+      }
+    },
+    "mentions": {
+      "@type": "SoftwareApplication",
+      "name": "Flinke Thermofluid Studio",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Android, Windows",
+      "softwareVersion": "1.0.0",
+      "url": "https://flinkelabstechnologies.github.io/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Flinke Labs Technologies</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Technical Briefs</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Brief 03 &middot; Niederaussem BoA Cold End vs. USC</span>
+      </nav>
+      <div class="badge-row">
+        <span class="badge">TECHNICAL BRIEF 03</span>
+        <span class="badge">IAPWS-IF97</span>
+        <span class="badge">HEI 2629 &amp; PTC 23</span>
+        <span class="badge">ISO 10628-2</span>
+      </div>
+      <h1>Why a 200 m Cooling Tower Beat Ultra-Supercritical Steam: Niederaussem BoA</h1>
+      <p class="lead">
+        A three-module audit of RWE Power&rsquo;s Niederaussem Unit K (<em>BoA</em>), quantifying why the low-pressure cold end (+3.1 %-pts) outweighed the ultra-supercritical steam upgrade (+1.3 %-pts) inside <strong>Flinke Thermofluid Studio v1.0.0</strong>.
+      </p>
+      <p class="meta-line">Published 2 January 2027 &middot; Flinke Labs Technologies &middot; Language: Scientific British English (en-GB)</p>
+      <nav class="nav-links" aria-label="Quick actions">
+        <a class="nav-btn primary" href="https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid" target="_blank" rel="noopener noreferrer">Run Offline on Android</a>
+        <a class="nav-btn" href="https://github.com/flinkelabstechnologies/thermofluid-benchmarks/tree/main/briefs/03-niederaussem-boa-cold-end" target="_blank" rel="noopener noreferrer">View GitHub Benchmark</a>
+        <a class="nav-btn" href="../">All Technical Briefs</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="article-card">
+        <figure class="figure-block">
+          <img src="./img/fig01-niederaussem-boa-overview.png" alt="Technical Brief 03 cover comparing Niederaussem Unit K BoA cold-end efficiency gains (+3.1 %-pts) against ultra-supercritical steam parameters (+1.3 %-pts) with live IAPWS-IF97 metrics" width="960" height="1200" fetchpriority="high" />
+          <figcaption>Figure 1: Published BoA efficiency-gain decomposition (Henderson, OECD/IEA, 2007, Table 6) contrasting cold-end hardware (+3.1 %-pts) against the ultra-supercritical steam upgrade (+1.3 %-pts).</figcaption>
+        </figure>
+
+        <h2>1. High Steam Pressure Gets the Headlines; the Cold End Pays the Bill</h2>
+        <p>
+          Ultra-supercritical steam wins conference slides. At RWE Power&rsquo;s Niederaussem Unit K (<em>Braunkohlekraftwerk mit optimierter Anlagentechnik</em>, or <strong>BoA</strong>), commissioned in 2002 near Cologne (<em>z</em> &approx; 100 m, <em>p</em><sub>atm</sub> = 100.13 kPa), the cold end delivered the larger share of the efficiency leap. Firing high-moisture lignite (53.3% moisture, 6% ash, 10.5 MJ/kg LHV / 12.24 MJ/kg HHV), the <strong>1,012 MWe gross / 965 MWso net</strong> unit achieved <strong>43.2% net LHV</strong> (37.0% HHV) with 48 MWe auxiliary demand using a turbine-driven boiler feed pump.
+        </p>
+        <p>
+          Henderson (OECD/IEA, 2007, pp. 50&ndash;62, Table 6) decomposes the <strong>+7.7 percentage-point</strong> gain over 1974-vintage 600 MWe units (35.5% LHV). Together, 3D low-pressure blading (<strong>+1.7 %-pts</strong>) and deeper condenser vacuum (<strong>+1.4 %-pts</strong>) account for <strong>+3.1 %-pts</strong> &mdash; roughly 40% of the entire advance &mdash; achieved inland behind a <strong>200 m</strong> natural-draught cooling tower (integrating the flue-gas desulphurisation stack) supplying 14.7 &deg;C cooling water.
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="t1-boa-decomp" class="table-wrapper">
+          <table>
+            <caption id="t1-boa-decomp">Table 1: Published efficiency-gain decomposition of Niederaussem Unit K vs. 1974 600 MWe units (Henderson, OECD/IEA, 2007, Tables 4&ndash;6 &amp; pp. 50&ndash;62).</caption>
+            <thead>
+              <tr>
+                <th>Engineering Subsystem</th>
+                <th>1974 Baseline (600 MWe)</th>
+                <th>BoA Unit K (965 MWso)</th>
+                <th>Net Gain [%-pts LHV]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight"><th scope="row">LP turbine &amp; annulus</th><td>Legacy blading, smaller area</td><td>3D blading, 6 &times; 12.5 m&sup2; (75.0 m&sup2;)</td><td>+1.7</td></tr>
+              <tr class="highlight"><th scope="row">Condenser vacuum</th><td>6.7 kPa (single shell)</td><td>2.8 / 3.4 kPa dual-pressure (14.7 &deg;C CW in)</td><td>+1.4</td></tr>
+              <tr><th scope="row">Steam conditions</th><td>17.1 MPa / 525 &deg;C (RH 3.07 MPa / 525 &deg;C)</td><td>26.0 MPa / 580 &deg;C (RH 4.65 MPa / 600 &deg;C)*</td><td>+1.3</td></tr>
+              <tr><th scope="row">Auxiliary own power</th><td>Baseline unit demand</td><td>Reduced parasitic load (48 MWe, T-BFP)</td><td>+1.3</td></tr>
+              <tr><th scope="row">Feedwater heating</th><td>Lower final feedwater temp.</td><td>10-stage extraction train to 295 &deg;C</td><td>+1.1</td></tr>
+              <tr><th scope="row">Flue-gas heat recovery</th><td>No bypass economiser recovery</td><td>Flue-gas heat recovery down to 100 &deg;C</td><td>+0.9</td></tr>
+              <tr class="highlight"><th scope="row">Total net LHV efficiency</th><td>35.5% LHV</td><td>43.2% LHV (37.0% HHV)</td><td>+7.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--muted);">*Primary source errata reconciled: Table 6 prints exhaust area in m&sup3; instead of m&sup2;; p. 60 prints 3.6 kPa where Table 6 specifies 3.4 kPa; Table 5 lists 27.5 MPa main steam pressure versus 26.0 MPa in Table 6 (+0.083 %-pts ideal sensitivity, evaluated as corner <code>C5</code> below).</p>
+
+        <h2>2. Why Ideal Cycles Invert the Ranking: Mode F Factorial Matrix</h2>
+        <p>
+          At first glance, an ideal Rankine cycle appears to contradict Table 6. We constructed the exact <code>ISO 10628-2</code> flowsheet inside <strong>Flinke Thermofluid Studio v1.0.0</strong> (<code>MOD-03 Mode F</code>, single extraction at <em>p</em><sub>ext</sub> = 8.0 bar, saturated condenser drain <code>XC-101</code> <em>x</em> = 0, unit-mass basis, reversible turbomachinery &eta;<sub>t</sub> = &eta;<sub>p</sub> = 100%), converging in 3 Newton iterations with <strong>0.0000%</strong> mass and energy closure.
+        </p>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <msub><mi>&eta;</mi><mtext>id</mtext></msub>
+              <mo>=</mo>
+              <mfrac>
+                <mrow>
+                  <msub><mi>w</mi><mtext>HP</mtext></msub>
+                  <mo>+</mo>
+                  <msub><mi>w</mi><mtext>IP/LP</mtext></msub>
+                  <mo>&minus;</mo>
+                  <msub><mi>w</mi><mtext>BFP</mtext></msub>
+                </mrow>
+                <msub><mi>q</mi><mtext>in</mtext></msub>
+              </mfrac>
+              <mo>,</mo><mspace width="1.2em"/>
+              <msub><mi>&eta;</mi><mtext>Carnot</mtext></msub>
+              <mo>=</mo>
+              <mn>1</mn>
+              <mo>&minus;</mo>
+              <mfrac>
+                <msub><mi>T</mi><mi>c</mi></msub>
+                <msub><mover><mi>T</mi><mo>&macr;</mo></mover><mtext>in</mtext></msub>
+              </mfrac>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 1: Reversible cycle efficiency and equivalent Carnot sink-to-source ratio (&thinsp;<em>T&#x0304;</em><sub>in</sub> / <em>T</em><sub>c</sub> = 648.16 / 297.78 K = 2.18&times; at corner <code>C4</code>).</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="t2-modef-corners" class="table-wrapper">
+          <table>
+            <caption id="t2-modef-corners">Table 2: Live <code>MOD-03 Mode F</code> (ISO 10628-2) factorial matrix isolating steam conditions vs. condenser vacuum (<code>IAPWS-IF97</code>).</caption>
+            <thead>
+              <tr>
+                <th>Corner</th>
+                <th>Steam Conditions [bar / &deg;C]</th>
+                <th><em>p</em><sub>c</sub> [kPa]</th>
+                <th>Live &eta;<sub>id</sub> [%]</th>
+                <th>Oracle &eta;<sub>id</sub> [%]</th>
+                <th><em>w</em><sub>net</sub> [kJ/kg]</th>
+                <th><em>w</em><sub>BFP,id</sub> [kJ/kg]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>C1</code> (1974 base)</th><td>171 / 525 / 30.7 / 525</td><td>6.7</td><td>47.46</td><td>47.463</td><td>1,535.2</td><td>18.09</td></tr>
+              <tr><th scope="row"><code>C2</code> (Sub + vac)</th><td>171 / 525 / 30.7 / 525</td><td>3.1</td><td>49.34</td><td>49.345</td><td>1,596.1</td><td>18.09</td></tr>
+              <tr><th scope="row"><code>C3</code> (USC + 6.7)</th><td>260 / 580 / 46.5 / 600</td><td>6.7</td><td>50.06</td><td>50.059</td><td>1,703.6</td><td>27.90</td></tr>
+              <tr class="highlight"><th scope="row"><code>C4</code> (BoA-T6 mean)</th><td>260 / 580 / 46.5 / 600</td><td>3.1</td><td>51.85</td><td>51.848</td><td>1,764.4</td><td>27.90</td></tr>
+              <tr><th scope="row"><code>C4a</code> (Cold shell)</th><td>260 / 580 / 46.5 / 600</td><td>2.8</td><td>52.07</td><td>52.070</td><td>1,772.0</td><td>27.90</td></tr>
+              <tr><th scope="row"><code>C4b</code> (Warm shell)</th><td>260 / 580 / 46.5 / 600</td><td>3.4</td><td>51.64</td><td>51.643</td><td>1,757.5</td><td>27.90</td></tr>
+              <tr><th scope="row"><code>C5</code> (Table 5 check)</th><td>275 / 580 / 46.5 / 600</td><td>3.1</td><td>51.93</td><td>51.931</td><td>1,770.3</td><td>29.55</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          In reversible space, upgrading steam from <code>C1</code> to <code>C3</code> adds <strong>+2.596 %-pts</strong> (&Delta;<em>T&#x0304;</em><sub>in</sub> = +32.03 K), while lowering vacuum from <code>C3</code> to <code>C4</code> adds <strong>+1.789 %-pts</strong> (&Delta;<em>T</em><sub>c</sub> = &minus;13.56 K; +1.881 %-pts on the subcritical leg <code>C1 &rarr; C2</code>; combined <strong>+4.384 %-pts</strong>). Why does the real plant reverse that order? Two mechanisms dominate: boiler/auxiliary conversion efficiency reduces standalone ideal gains, and high-pressure once-through pumping raises real boiler feed-pump work (<em>p</em> = 8 &rarr; 195 vs. 8 &rarr; 305 bar at &eta; = 0.83) by <strong>+14.59 kJ/kg</strong> (24.99 &rarr; 39.58 kJ/kg; +9.81 kJ/kg ideal), alongside magnetite exfoliation in 17% Cr superheater steel that forced a 27% Cr retrofit (Henderson, p. 59). Deep vacuum, by contrast, requires zero extra boiler pressure &mdash; only enough steel in the LP exhaust hood.
+        </p>
+
+        <figure class="figure-block">
+          <img src="./img/fig02-modef-cad-factorial.png" alt="MOD-03 Mode F ISO 10628-2 flowsheet CAD schematic beside the seven-corner factorial efficiency matrix comparing steam pressure upgrades against condenser vacuum" width="960" height="1200" loading="lazy" />
+          <figcaption>Figure 2: Live <code>MOD-03 Mode F</code> (<code>ISO 10628-2</code>) flowsheet CAD capture (3 Newton iterations, 0.0000% closure) and factorial comparison across corners <code>C1&ndash;C5</code>.</figcaption>
+        </figure>
+
+        <h2>3. Exhaust Volume Doubling &amp; Annulus Choking (MOD-01)</h2>
+        <p>
+          Dropping backpressure from 6.7 kPa to 3.1 kPa nearly doubles exhaust specific volume from <strong>19.74</strong> to <strong>39.93 m&sup3;/kg</strong>. We evaluated six operating points inside <code>MOD-01</code> (wet-region-only Baumann LP expansion from 8.0 bar / 341.76 &deg;C, <strong>&#x1E41; = 450 kg/s</strong>, &eta;<sub>dry</sub> = 0.90, &eta;<sub>mg</sub> = 0.985, <em>p</em><sub>cross</sub> = 0.932 bar). Axial exhaust velocity and kinetic leaving loss follow directly from continuity:
+        </p>
+        <div class="eq-card">
+          <math display="block">
+            <mrow>
+              <msub><mi>c</mi><mtext>ax</mtext></msub>
+              <mo>=</mo>
+              <mfrac>
+                <mrow><mover><mi>m</mi><mo>&dot;</mo></mover><mspace width="0.15em"/><msub><mi>v</mi><mn>2</mn></msub></mrow>
+                <msub><mi>A</mi><mtext>ann</mtext></msub>
+              </mfrac>
+              <mo>,</mo><mspace width="1.2em"/>
+              <mi>&Delta;</mi><msub><mi>h</mi><mtext>leave</mtext></msub>
+              <mo>=</mo>
+              <mfrac><msubsup><mi>c</mi><mtext>ax</mtext><mn>2</mn></msubsup><mn>2</mn></mfrac>
+            </mrow>
+          </math>
+          <span class="eq-caption">Equation 2: LP exhaust axial velocity [m/s] and kinetic leaving loss [J/kg; divide by 1,000 for kJ/kg].</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="t3-lp-annulus" class="table-wrapper">
+          <table>
+            <caption id="t3-lp-annulus">Table 3: Live <code>MOD-01</code> LP turbine sweep and exhaust leaving-loss comparison (8.0 bar / 341.76 &deg;C, &#x1E41; = 450 kg/s, 75.0 vs. 45.0 m&sup2; annulus).</caption>
+            <thead>
+              <tr>
+                <th>Backpressure <em>p</em><sub>2</sub> [kPa]</th>
+                <th><em>P</em><sub>gen</sub> [MW]</th>
+                <th><em>x</em><sub>2</sub> [&minus;]</th>
+                <th><em>v</em><sub>2</sub> [m&sup3;/kg]</th>
+                <th><em>c</em><sub>ax</sub> (75 m&sup2;) [m/s]</th>
+                <th>&Delta;<em>h</em><sub>leave</sub> (75 m&sup2;) [kJ/kg]</th>
+                <th>&Delta;<em>h</em><sub>leave</sub> (45 m&sup2;) [kJ/kg]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2.33 (Winter)</th><td>383.4</td><td>0.8950</td><td>51.89</td><td>311.3</td><td>48.5</td><td>134.6</td></tr>
+              <tr><th scope="row">2.80 (Cold shell)</th><td>375.8</td><td>0.8995</td><td>43.84</td><td>263.0</td><td>34.6</td><td>96.1</td></tr>
+              <tr class="highlight"><th scope="row">3.10 (BoA mean)</th><td>371.5</td><td>0.9021</td><td>39.93</td><td>239.6</td><td>28.7</td><td>79.7</td></tr>
+              <tr><th scope="row">3.40 (Warm shell)</th><td>367.5</td><td>0.9044</td><td>36.69</td><td>220.1</td><td>24.2</td><td>67.3</td></tr>
+              <tr><th scope="row">5.46 (Peak summer)</th><td>346.6</td><td>0.9171</td><td>23.79</td><td>142.8</td><td>10.2</td><td>28.3</td></tr>
+              <tr><th scope="row">6.70 (1974 base)</th><td>337.1</td><td>0.9228</td><td>19.74</td><td>118.5</td><td>7.0</td><td>19.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          At 3.1 kPa, a legacy <strong>45 m&sup2;</strong> annulus drives axial velocity to <strong>399.3 m/s</strong> (<em>Ma</em><sub>eq</sub> &approx; 1.08, transonic choking) and forfeits 79.7 kJ/kg of leaving energy. BoA&rsquo;s <strong>6 &times; 12.5 m&sup2; = 75.0 m&sup2;</strong> annulus trims velocity to <strong>239.6 m/s</strong> and leaving loss to 28.7 kJ/kg &mdash; saving <strong>51.0 kJ/kg (&minus;64.0%)</strong>. Across the seasonal envelope on 75 m&sup2;, winter (2.33 kPa) minus peak summer (5.46 kPa) delivers <strong>+19.9 MWe net of leaving loss</strong> (+36.85 MW gross expansion gain minus 16.96 MW extra exhaust kinetic energy).
+        </p>
+
+        <h2>4. Dual-Pressure Series Condenser &amp; HEI 2629 Pinch Floor</h2>
+        <p>
+          A single-pressure shell at 3.1 kPa (<em>T</em><sub>sat</sub> = 24.63 &deg;C) heating cooling water from <strong>14.7 &deg;C</strong> to <strong>22.9 &deg;C</strong> collapses terminal temperature difference to <strong>TTD = 1.727 K</strong>, tripping the studio&rsquo;s live <code>HEI 2629 (2012) &sect;4.1.2</code> advisory below the <strong>2.800 K</strong> practical pinch floor (5 &deg;F / 2.78 K). Splitting exhaust equally across two shells cooled in series (per Bowman &amp; Bowman, 2022, p. 22) restores healthy thermal head on both bundles and shrinks total required conductance <em>UA</em> by <strong>14.3%</strong> (&minus;30.1 MW/K at ~28,900 kg/s series CW flow).
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="t4-condenser-hei" class="table-wrapper">
+          <table>
+            <caption id="t4-condenser-hei">Table 4: Live <code>MOD-01</code> surface condenser comparison: single-shell 3.1 kPa vs. series dual-pressure 2.8 / 3.4 kPa vs. 1974 6.7 kPa base.</caption>
+            <thead>
+              <tr>
+                <th>Configuration</th>
+                <th><em>Q</em> [MW]</th>
+                <th>CW In &rarr; Out [&deg;C]</th>
+                <th>TTD [K]</th>
+                <th>LMTD [K]</th>
+                <th><em>UA</em> [MW/K]</th>
+                <th>HEI 2629 Check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Single 3.1 kPa (450 kg/s)</th><td>991.6</td><td>14.7 &rarr; 22.9</td><td>1.727</td><td>4.689</td><td>211.5</td><td>Advisory (&lt; 2.80 K)</td></tr>
+              <tr class="highlight"><th scope="row">Dual Cold 2.8 kPa (225 kg/s)</th><td>495.2</td><td>14.7 &rarr; 18.8</td><td>4.136</td><td>5.952</td><td>83.2</td><td>Pass</td></tr>
+              <tr class="highlight"><th scope="row">Dual Warm 3.4 kPa (225 kg/s)</th><td>496.3</td><td>18.8 &rarr; 22.9</td><td>3.282</td><td>5.058</td><td>98.1</td><td>Pass</td></tr>
+              <tr class="highlight"><th scope="row">Dual Series Total (&Sigma;<em>UA</em>)</th><td>991.5</td><td>14.7 &rarr; 22.9</td><td>4.14 / 3.28</td><td>&mdash;</td><td>181.3 (&minus;14.3%)</td><td>Both pass</td></tr>
+              <tr><th scope="row">1974 Base 6.7 kPa (450 kg/s)</th><td>1,000.9</td><td>22.0 &rarr; 30.2</td><td>7.988</td><td>11.609</td><td>86.2</td><td>Pass</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure-block">
+          <img src="./img/fig03-dual-condenser-hei.png" alt="Comparison of single-shell 3.1 kPa condenser triggering HEI 2629 TTD advisory (1.73 K) versus series dual-pressure 2.8 / 3.4 kPa shells cutting required UA by 14.3%" width="960" height="1200" loading="lazy" />
+          <figcaption>Figure 3: Series dual-pressure condenser arrangement (2.8 / 3.4 kPa) eliminating the single-shell <code>HEI 2629</code> TTD pinch violation while reducing total required <em>UA</em> from 211.5 to 181.3 MW/K.</figcaption>
+        </figure>
+
+        <h2>5. Second-Law Cooling-Tower Pinch &amp; Seasonal Backpressure</h2>
+        <p>
+          At Niederaussem&rsquo;s elevation (<em>z</em> = 100 m, <em>p</em><sub>atm</sub> = 100.13 kPa), <code>MOD-02 B5: CTI Tower</code> evaluates the <code>ASME PTC 23-2003</code> Merkel integral with real moist-air enthalpy (<code>ASHRAE RP-1485</code>) and cycles of concentration <strong>CoC = 5.0</strong>. At 10 &deg;C / 80% RH (<em>T</em><sub>wb</sub> = 8.278 &deg;C, Approach = 6.42 K) and <em>L/G</em> = 0.80, the tower closes at <strong><em>KaV/L</em> = 2.291</strong> (oracle 2.290), rejecting 991.6 MW<sub>th</sub> with <strong>964 t/h</strong> evaporation, <strong>241 t/h</strong> blowdown, and <strong>334.6 kg/s</strong> (1,205 t/h) total make-up.
+        </p>
+        <p>
+          Increasing liquid-to-gas ratio raises the air operating line toward the saturated film curve. At 10 &deg;C / 80% RH and <em>L/G</em> = 1.20, <em>KaV/L</em> climbs steeply to <strong>5.990</strong> (oracle 5.984, &Delta; = 0.1035%). On a milder <strong>12 &deg;C / 75% RH</strong> day (<em>T</em><sub>wb</sub> = 9.677 &deg;C) at <em>L/G</em> = 1.20, the air enthalpy line crosses the saturated interface curve (minimum margin <strong>&minus;0.383 kJ/kg</strong>), triggering the studio&rsquo;s live Second-Law enthalpy-pinch alert. Holding fill geometry fixed at <em>KaV/L</em> = 2.29 across ambient seasons shifts mean condenser pressure from <strong>2.33 kPa</strong> (winter, 2 &deg;C / 85% RH, 10.02 &deg;C CW in) through <strong>3.10 kPa</strong> (design, 10 &deg;C / 80% RH, 14.70 &deg;C) and <strong>4.74 kPa</strong> (warm, 25 &deg;C / 55% RH, 22.01 &deg;C) to <strong>5.46 kPa</strong> (peak summer, 30 &deg;C / 50% RH, 24.52 &deg;C) &mdash; driven by reduced summer tower buoyancy (higher effective <em>L/G</em>) and extraction-train shifts.
+        </p>
+
+        <figure class="figure-block">
+          <img src="./img/fig04-tower-merkel-pinch.png" alt="Psychrometric Merkel operating-line chart showing the live enthalpy-pinch violation at 12 °C / 75% RH and L/G = 1.20 alongside seasonal condenser backpressure progression" width="960" height="1200" loading="lazy" />
+          <figcaption>Figure 4: Saturated-film versus moist-air enthalpy operating lines showing the live <code>MOD-02 B5</code> enthalpy-pinch crossing at 12 &deg;C / 75% RH, <em>L/G</em> = 1.20.</figcaption>
+        </figure>
+
+        <h2>6. Auditable Verification Matrix &amp; Scope Boundaries</h2>
+        <div tabindex="0" role="region" aria-labelledby="t5-oracle-s03" class="table-wrapper">
+          <table>
+            <caption id="t5-oracle-s03">Table 5: Complete three-module live verification summary (67 independent checks, max residual 0.1035%).</caption>
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Live App Result (<code>v1.0.0</code>)</th>
+                <th>Independent Oracle</th>
+                <th>Max Residual</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>MOD-03 Mode F</code> (<code>C1&ndash;C5</code>)</th><td>47.46%&ndash;52.07% (0.0000% closure)</td><td>47.463%&ndash;52.070% (<code>IAPWS-IF97</code>)</td><td>0.010%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-03 Mode A</code> (USC)</th><td>51.929% (100 kg/s basis)</td><td>51.929% (<code>IAPWS-IF97</code>)</td><td>0.001%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-01</code> LP Turbine (6 pts)</th><td>337.1&ndash;383.4 MW, <em>x</em><sub>2</sub> = 0.8950&ndash;0.9228</td><td>336.9&ndash;383.5 MW (<code>IAPWS-IF97</code>)</td><td>0.072%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-01</code> Condenser (4 cases)</th><td>TTD 1.727 / 4.136 / 3.282 / 7.988 K</td><td>1.727 / 4.136 / 3.282 / 7.988 K</td><td>0.012%</td><td>Verified</td></tr>
+              <tr><th scope="row"><code>MOD-02 B5</code> CTI Tower</th><td><em>KaV/L</em> = 2.291 / 5.990 / 2.707; pinch flag</td><td>2.290 / 5.984 / 2.706; pinch flag</td><td>0.1035%</td><td>Verified</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Isolates subsystem physics:</strong> separates ideal cycle sensitivity, LP leaving loss, shell pinch, and cooling-tower Second-Law bounds across matched boundary conditions.</li>
+          <li><strong>Discloses inferred parameters:</strong> condenser mass flow (450 kg/s), crossover state (8.0 bar / 341.76 &deg;C), elevation (100 m), CoC (5.0), and seasonal RH profiles are representative inputs calibrated to published BoA figures.</li>
+          <li><strong>Excludes plant transient effects:</strong> does not model coal-moisture drying kinetics, flue-gas stack buoyancy coupling, condenser fouling factors, or metallurgy creep life.</li>
+        </ul>
+
+        <h2>7. Primary References &amp; Reproduction</h2>
+        <p>High steam pressure wins conference slides; a 200 m tower in the Rhine valley quietly pays the heat-rate bill.</p>
+        <ol>
+          <li>Henderson, C. (2007). <em>Fossil Fuel-Fired Power Generation: Case Studies of Recently Constructed Coal- and Gas-Fired Power Plants</em>. OECD/IEA, pp. 50&ndash;62 &amp; 143&ndash;147 (Tables 4&ndash;6, 23&ndash;25).</li>
+          <li>IAPWS R7-97 (2012). <em>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam</em>.</li>
+          <li>HEI 2629 (2012). <em>Standards for Steam Surface Condensers</em>, 11th Ed., &sect;4.1.2 (p. 14) &amp; &sect;4.6 (p. 26).</li>
+          <li>Bowman, C. F. &amp; Bowman, E. G. (2022). <em>Heat Exchanger Design &amp; Application for Power Plants</em>, p. 22 (series dual-pressure condenser flow).</li>
+          <li>aus der Wiesche, S. &amp; Joos, F. (2018). <em>Handbook of Mechanical Engineering: Steam Turbines</em>, pp. 175&ndash;176.</li>
+          <li>ASME PTC 23-2003 &amp; ASHRAE RP-1485 (2009). <em>Atmospheric Water Cooling Equipment</em> and <em>Real Moist-Air Properties</em>.</li>
+          <li>ISO 10628-2 (2012). <em>Diagrams for the Chemical and Petrochemical Industry &mdash; Graphical Symbols</em>.</li>
+        </ol>
+
+        <div class="cta-box">
+          <h3>Reproduce Offline in Flinke Thermofluid Studio v1.0.0</h3>
+          <p>
+            Run <code>MOD-01</code> (LP Turbine &amp; HEI 2629 Condenser), <code>MOD-02</code> (B5 CTI Tower), and <code>MOD-03</code> (Mode A &amp; Mode F ISO 10628-2 CAD) directly on Android &mdash; 100% offline, zero telemetry, zero ads.
+          </p>
+          <div class="nav-links">
+            <a class="nav-btn primary" href="https://play.google.com/store/apps/details?id=com.flinkelabs.thermofluid" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
+            <a class="nav-btn" href="https://github.com/flinkelabstechnologies/thermofluid-benchmarks/tree/main/briefs/03-niederaussem-boa-cold-end" target="_blank" rel="noopener noreferrer">GitHub Verification Brief</a>
+            <a class="nav-btn" href="https://www.linkedin.com/company/flinkelabs" target="_blank" rel="noopener noreferrer">Follow on LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="callout emerald">
+          <strong>Non-Affiliation &amp; Analytical Support Notice:</strong> Flinke Labs Technologies has no affiliation with or endorsement by OECD/IEA, RWE Power, ASME, IAPWS, HEI, ISO, or ASHRAE. Flinke Thermofluid Studio is provided &ldquo;AS IS&rdquo; for analytical support and academic instruction only. Independent verification by a qualified professional engineer is mandatory prior to detailed design or safety-critical use.
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2027 Flinke Labs Technologies. All rights reserved.</span>
+      <span>
+        <a href="../../">Portal</a> &middot;
+        <a href="../">Technical Briefs</a> &middot;
+        <a href="../../privacy-policy.html">Privacy Policy</a> &middot;
+        <a href="../../eula.html">EULA (v1.1)</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
